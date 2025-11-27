@@ -114,6 +114,20 @@ export function useStock() {
     }, 0);
   }, [products]);
 
+  const stockValueByCategory = useMemo(() => {
+    const valueMap: { [key: string]: number } = {};
+    products.forEach(p => {
+      const category = p.category || 'Non classé';
+      const value = p.quantity * (p.price || 0);
+      if (valueMap[category]) {
+        valueMap[category] += value;
+      } else {
+        valueMap[category] = value;
+      }
+    });
+    return Object.entries(valueMap).map(([name, value]) => ({ name, value }));
+  }, [products]);
+
   return {
     products,
     filteredProducts,
@@ -122,6 +136,7 @@ export function useStock() {
     updateProductQuantity,
     deleteProduct,
     totalStockValue,
+    stockValueByCategory,
     isLoading,
   };
 }
