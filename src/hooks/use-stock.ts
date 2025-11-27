@@ -17,6 +17,15 @@ const ProductSchema = z.object({
 
 const ProductArraySchema = z.array(ProductSchema);
 
+const sampleProducts: Product[] = [
+    { id: 'sample-1', name: 'Eau minérale 1,5L', category: 'Boissons', quantity: 20, price: 0.50 },
+    { id: 'sample-2', name: 'Pain complet', category: 'Alimentation', quantity: 15, price: 0.90 },
+    { id: 'sample-3', name: 'Shampooing doux', category: 'Hygiène', quantity: 8, price: 3.50 },
+    { id: 'sample-4', name: 'Lait UHT 1L', category: 'Alimentation', quantity: 5, price: 1.20 },
+    { id: 'sample-5', name: 'Café soluble 100g', category: 'Boissons', quantity: 3, price: 4.00 },
+];
+
+
 export function useStock() {
   const [products, setProducts] = useState<Product[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
@@ -32,11 +41,15 @@ export function useStock() {
           setProducts(parsedData.data);
         } else {
           console.error("Invalid data in localStorage:", parsedData.error);
-          setProducts([]);
+          setProducts(sampleProducts); // Load sample data if local is corrupt
         }
+      } else {
+        // No data in localStorage, load sample data
+        setProducts(sampleProducts);
       }
     } catch (error) {
       console.error("Could not load data from localStorage", error);
+      setProducts(sampleProducts);
     } finally {
       setIsLoading(false);
     }
