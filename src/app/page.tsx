@@ -48,7 +48,7 @@ export default function StockMaitrePage() {
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">
-                            {new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(totalStockValue)}
+                            {new Intl.NumberFormat('fr-DZ', { style: 'currency', currency: 'DZD' }).format(totalStockValue)}
                         </div>
                     </CardContent>
                 </Card>

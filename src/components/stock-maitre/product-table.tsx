@@ -73,10 +73,10 @@ export function ProductTable({ products, onUpdateQuantity, onDeleteProduct }: Pr
                 )}
               </TableCell>
               <TableCell className="text-right">
-                {product.price !== undefined ? new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(product.price) : 'N/A'}
+                {product.price !== undefined ? new Intl.NumberFormat('fr-DZ', { style: 'currency', currency: 'DZD' }).format(product.price) : 'N/A'}
               </TableCell>
               <TableCell className="text-right font-semibold">
-                {product.price !== undefined ? new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(product.quantity * product.price) : 'N/A'}
+                {product.price !== undefined ? new Intl.NumberFormat('fr-DZ', { style: 'currency', currency: 'DZD' }).format(product.quantity * product.price) : 'N/A'}
               </TableCell>
               <TableCell className="text-center">
                 <div className="flex items-center justify-center gap-2">

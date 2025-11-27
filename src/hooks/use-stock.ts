@@ -18,11 +18,16 @@ const ProductSchema = z.object({
 const ProductArraySchema = z.array(ProductSchema);
 
 const sampleProducts: Product[] = [
-    { id: 'sample-1', name: 'Eau minérale 1,5L', category: 'Boissons', quantity: 20, price: 0.50 },
-    { id: 'sample-2', name: 'Pain complet', category: 'Alimentation', quantity: 15, price: 0.90 },
-    { id: 'sample-3', name: 'Shampooing doux', category: 'Hygiène', quantity: 8, price: 3.50 },
-    { id: 'sample-4', name: 'Lait UHT 1L', category: 'Alimentation', quantity: 5, price: 1.20 },
-    { id: 'sample-5', name: 'Café soluble 100g', category: 'Boissons', quantity: 3, price: 4.00 },
+    { id: 'sample-1', name: 'Eau minérale 1,5L', category: 'Boissons', quantity: 20, price: 50 },
+    { id: 'sample-2', name: 'Soda 330ml', category: 'Boissons', quantity: 15, price: 70 },
+    { id: 'sample-3', name: 'Café soluble 100g', category: 'Boissons', quantity: 5, price: 200 },
+    { id: 'sample-4', name: 'Lait UHT 1L', category: 'Alimentation', quantity: 10, price: 80 },
+    { id: 'sample-5', name: 'Pain complet', category: 'Alimentation', quantity: 12, price: 30 },
+    { id: 'sample-6', name: 'Pâtes 500g', category: 'Alimentation', quantity: 8, price: 60 },
+    { id: 'sample-7', name: 'Shampooing doux', category: 'Hygiène', quantity: 6, price: 120 },
+    { id: 'sample-8', name: 'Savon liquide 250ml', category: 'Hygiène', quantity: 9, price: 100 },
+    { id: 'sample-9', name: 'Dentifrice 75ml', category: 'Hygiène', quantity: 4, price: 150 },
+    { id: 'sample-10', name: 'Papier toilette 4 rouleaux', category: 'Hygiène', quantity: 7, price: 80 },
 ];
 
 

@@ -25,7 +25,7 @@ const CustomTooltip = ({ active, payload }: any) => {
               {data.name}
             </span>
             <span className="font-bold text-muted-foreground">
-              {new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(data.value)}
+              {new Intl.NumberFormat('fr-DZ', { style: 'currency', currency: 'DZD' }).format(data.value)}
             </span>
           </div>
         </div>
@@ -85,7 +85,7 @@ export function CategoryStats({ data }: CategoryStatsProps) {
                         <span className="text-sm text-muted-foreground">{item.name}</span>
                     </div>
                     <span className="font-semibold">
-                        {new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(item.value)}
+                        {new Intl.NumberFormat('fr-DZ', { style: 'currency', currency: 'DZD' }).format(item.value)}
                     </span>
                     </div>
                 ))}
