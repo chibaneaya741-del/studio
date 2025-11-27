@@ -3,7 +3,7 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableCaption } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle, PackageSearch, Pencil, Trash2 } from "lucide-react";
+import { AlertTriangle, PackageSearch, Pencil, Trash2, Folder } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { EditQuantityDialog } from "./edit-quantity-dialog";
 import { DeleteProductDialog } from "./delete-product-dialog";
@@ -40,7 +40,8 @@ export function ProductTable({ products, onUpdateQuantity, onDeleteProduct }: Pr
         <TableCaption>Liste de tous les produits en stock.</TableCaption>
         <TableHeader>
           <TableRow>
-            <TableHead className="w-[40%]">Nom du produit</TableHead>
+            <TableHead className="w-[30%]">Nom du produit</TableHead>
+            <TableHead className="w-[20%]">Catégorie</TableHead>
             <TableHead className="text-center">Quantité</TableHead>
             <TableHead className="text-right">Prix Unitaire</TableHead>
             <TableHead className="text-right">Valeur Totale</TableHead>
@@ -51,6 +52,16 @@ export function ProductTable({ products, onUpdateQuantity, onDeleteProduct }: Pr
           {products.map((product) => (
             <TableRow key={product.id} className="transition-colors hover:bg-muted/50">
               <TableCell className="font-medium">{product.name}</TableCell>
+              <TableCell>
+                {product.category ? (
+                   <Badge variant="outline" className="flex items-center gap-1.5 w-fit">
+                    <Folder className="h-3 w-3" />
+                    {product.category}
+                  </Badge>
+                ) : (
+                  <span className="text-muted-foreground">N/A</span>
+                )}
+              </TableCell>
               <TableCell className="text-center">
                 {product.quantity < 5 ? (
                   <Badge variant="destructive" className="flex items-center justify-center gap-1 w-fit mx-auto">

@@ -34,6 +34,7 @@ export function AddProductDialog({ children, onSave }: AddProductDialogProps) {
       name: "",
       quantity: 0,
       price: undefined,
+      category: "",
     },
   });
 
@@ -93,6 +94,21 @@ export function AddProductDialog({ children, onSave }: AddProductDialogProps) {
                   <FormLabel className="text-right">Prix (Optionnel)</FormLabel>
                   <FormControl>
                     <Input {...field} type="number" step="0.01" className="col-span-3" placeholder="Ex: 19.99" />
+                  </FormControl>
+                  <div className="col-start-2 col-span-3">
+                    <FormMessage />
+                  </div>
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="category"
+              render={({ field }) => (
+                <FormItem className="grid grid-cols-4 items-center gap-4">
+                  <FormLabel className="text-right">Catégorie</FormLabel>
+                  <FormControl>
+                    <Input {...field} className="col-span-3" placeholder="Ex: Vêtements" />
                   </FormControl>
                   <div className="col-start-2 col-span-3">
                     <FormMessage />

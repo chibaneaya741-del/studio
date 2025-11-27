@@ -12,6 +12,7 @@ const ProductSchema = z.object({
   name: z.string().min(1),
   quantity: z.number().min(0),
   price: z.number().optional(),
+  category: z.string().optional(),
 });
 
 const ProductArraySchema = z.array(ProductSchema);
@@ -51,7 +52,7 @@ export function useStock() {
     }
   }, [products, isLoading]);
 
-  const addProduct = useCallback((name: string, quantity: number, price?: number) => {
+  const addProduct = useCallback((name: string, quantity: number, price?: number, category?: string) => {
     const existingProduct = products.find(p => p.name.toLowerCase() === name.toLowerCase());
     if (existingProduct) {
       toast({
@@ -67,6 +68,7 @@ export function useStock() {
       name,
       quantity,
       price,
+      category,
     };
     setProducts(prev => [...prev, newProduct]);
     toast({
@@ -101,7 +103,8 @@ export function useStock() {
   const filteredProducts = useMemo(() => {
     if (!searchTerm) return products;
     return products.filter(p =>
-      p.name.toLowerCase().includes(searchTerm.toLowerCase())
+      p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      p.category?.toLowerCase().includes(searchTerm.toLowerCase())
     );
   }, [products, searchTerm]);
 

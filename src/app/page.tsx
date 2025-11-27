@@ -23,7 +23,7 @@ export default function StockMaitrePage() {
   } = useStock();
 
   const handleAddProduct = (data: ProductFormData) => {
-    addProduct(data.name, data.quantity, data.price);
+    addProduct(data.name, data.quantity, data.price, data.category);
   };
 
   return (
@@ -55,7 +55,7 @@ export default function StockMaitrePage() {
               <div className="relative w-full sm:max-w-xs">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input
-                  placeholder="Rechercher un produit..."
+                  placeholder="Rechercher par nom, catégorie..."
                   className="pl-10"
                   onChange={(e) => setSearchTerm(e.target.value)}
                   aria-label="Rechercher un produit"
